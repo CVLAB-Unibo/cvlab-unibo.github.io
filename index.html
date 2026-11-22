@@ -82,7 +82,7 @@
   </script>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=7d6ff3a0">
+  <link rel="stylesheet" href="assets/css/style.css?v=1fe3ea3c">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
 </head>
@@ -90,10 +90,9 @@
 
   <div id="site-nav"></div>
 
-  <header class="hero hero--home hero--photos">
+  <header class="hero hero--home hero--photos hero--left">
     <div class="hero-photos" id="hero-photos" aria-hidden="true"></div>
     <div class="container">
-      <img class="hero-mark" src="assets/img/favicon.png" alt="CVLab logo" width="104" height="104">
       <h1 id="hero-title">Computer Vision Laboratory</h1>
       <p class="hero-sub" id="hero-sub">University of Bologna</p>
       <p class="lead" id="tagline">We study how machines perceive, reconstruct and understand the 3D world, and how to make that perception efficient, robust and general.</p>
@@ -110,7 +109,7 @@
 
   <section class="section section--soft pal-n news-band" id="news">
     <div class="container">
-      <div class="section-head"><h2>News</h2><a href="news/">All news →</a></div>
+      <div class="section-head"><h2>News</h2><a href="news/">All news</a></div>
       <div id="home-news"></div>
     </div>
   </section>
@@ -118,7 +117,7 @@
   <section class="section section--people" id="people">
     <div class="container">
       <div class="section-head"><h2>Our people</h2>
-        <div class="head-right"><a href="team/">Meet the team →</a>
+        <div class="head-right"><a href="team/">Meet the team</a>
           <div class="car-arrows"><button type="button" class="car-btn" data-people-dir="-1" aria-label="Previous people">←</button><button type="button" class="car-btn" data-people-dir="1" aria-label="Next people">→</button></div></div></div>
     </div>
     <div class="people-strip" id="home-people"></div>
@@ -126,15 +125,14 @@
 
   <section class="section section--soft pal-n" id="research">
     <div class="container">
-      <div class="section-head"><h2>Research</h2><a href="research/">All topics →</a></div>
-      <div class="rs-steps"><span style="--c:#fed7aa">Perceive</span><i>→</i><span style="--c:#bae6fd">Estimate</span><i>→</i><span style="--c:#a7f3d0">Reconstruct</span><i>→</i><span style="--c:#ddd6fe">Understand</span><i>→</i><span style="--c:#fde68a">Deploy</span></div>
+      <div class="section-head"><h2>Research</h2><a href="research/">All topics</a></div>
     </div>
     <div id="home-research"></div>
   </section>
 
   <section class="section" id="publications">
     <div class="container">
-      <div class="section-head"><h2>Selected publications</h2><a href="publications/">All publications →</a></div>
+      <div class="section-head"><h2>Selected publications</h2><a href="publications/">All publications</a></div>
       <p class="hl-intro">A selection of our papers from the last five years in top venues such as CVPR, ICCV, ECCV, NeurIPS, ICLR, SIGGRAPH Asia and TPAMI. The complete list is in the <a href="publications/">Publications</a> section.</p>
       <div class="hl-list" id="home-pubs"></div>
       <a class="hl-more" id="home-pubs-more" href="publications/"></a>
@@ -143,7 +141,8 @@
 
   <section class="section section--soft" id="awards">
     <div class="container">
-      <div class="section-head"><h2>Awards &amp; recognition</h2></div>
+      <div class="section-head"><h2>Awards &amp; recognition</h2>
+        <div class="car-arrows"><button type="button" class="car-btn" data-scroll="#home-awards .medals" data-dir="-1" aria-label="Previous awards">←</button><button type="button" class="car-btn" data-scroll="#home-awards .medals" data-dir="1" aria-label="Next awards">→</button></div></div>
       <article class="prin" id="prin">
         <canvas aria-hidden="true"></canvas>
         <figure class="prin-fig">
@@ -169,7 +168,8 @@
 
   <section class="section" id="photos">
     <div class="container">
-      <div class="section-head"><h2>Life at CVLab</h2></div>
+      <div class="section-head"><h2>Life at CVLab</h2>
+        <div class="car-arrows"><button type="button" class="car-btn" data-scroll="#gallery-row" data-dir="-1" aria-label="Previous photos">←</button><button type="button" class="car-btn" data-scroll="#gallery-row" data-dir="1" aria-label="Next photos">→</button></div></div>
       <p class="hl-intro">Presentations, conferences and dinners: a few moments of our group.</p>
       <div id="home-gallery"></div>
     </div>
@@ -188,6 +188,8 @@
   <script src="data/news.js?v=c83135d8"></script>
   <script src="data/awards.js?v=f4bfe67b"></script>
   <script src="data/activities.js?v=4ac6cb21"></script>
-  <script src="assets/js/site.js?v=435f7fad"></script>
+  <script src="data/cv.js?v=bf4fbdb6"></script>
+  <script src="assets/js/site.js?v=c7fb80ed"></script>
+  <script src="assets/js/cv.js?v=637fd3a6"></script>
 </body>
 </html>

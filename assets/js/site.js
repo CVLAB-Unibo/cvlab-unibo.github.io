@@ -35,32 +35,18 @@
   }
 
   const FOOT_ICON = {
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>'
   };
 
-  // dark footer: a call to action, the faculty as chips linking to their pages (data/team.js), the address on a map, the menu
+  // minimal footer: one call to action for UniBo students, then copyright and menu in a single row
   function renderFooter() {
-    const c = S.contact;
-    // faculty chips link to their personal pages: no e-mail addresses are published on the site
-    const faculty = (window.TEAM || []).filter((g) => g.kind === "faculty").flatMap((g) => g.people);
-    const people = faculty.map((p) => `<li><a href="${esc(p.url || url("team/"))}"${p.url ? ' target="_blank" rel="noopener"' : ""}><img src="${url(p.photo || `imgs/team/${slug(p.name)}.jpg`)}" alt="" loading="lazy">${esc(p.name)}</a></li>`).join("");
-    const maps = "https://maps.google.com/?q=" + encodeURIComponent(c.lines.join(", "));
     const social = S.social.map((x) => `<a class="ft-btn" href="${esc(x.href)}" target="_blank" rel="noopener">${/github/i.test(x.href) ? FOOT_ICON.github : ""}${esc(x.label)}</a>`).join("");
     // on the Work with us page the call to action would point to itself: skip it, GitHub moves to the bottom row
     const cta = document.body.dataset.page !== "positions";
-    $("#site-footer").outerHTML = `<footer class="footer${cta ? "" : " footer--plain"}"><div class="container">
+    $("#site-footer").outerHTML = `<footer class="footer footer--min${cta ? "" : " footer--plain"}"><div class="container">
       ${cta ? `<div class="ft-cta"><h2>Studying at the University of Bologna? <em>Do your thesis with us.</em></h2>
-        <div class="ft-btns"><a class="ft-btn ft-pri" href="${url("positions/")}">Thesis topics ${FOOT_ICON.arrow}</a>${social}</div></div>` : ""}
-      <div class="ft-grid">
-        <div class="ft-brand"><a href="${ROOT || "./"}"><img src="${url("assets/img/logo-mark.png")}" alt="${esc(S.fullName)}"></a>
-          <div><b>${esc(S.fullName)}</b><p><a href="${esc(S.departmentUrl || "#")}" target="_blank" rel="noopener">${esc(S.department)}</a><br>${esc(S.affiliation)}</p>
-            <a class="ft-unibo" href="https://www.unibo.it/" target="_blank" rel="noopener"><img src="${url("imgs/unibo-white.png")}" alt="Alma Mater Studiorum – Università di Bologna" loading="lazy"></a></div></div>
-        ${people ? `<div><h6>Faculty</h6><ul class="ft-people">${people}</ul></div>` : ""}
-        <div class="ft-where"><h6>Find us</h6><a href="${maps}" target="_blank" rel="noopener">${FOOT_ICON.pin}<span>${c.lines.map(esc).join("<br>")}</span></a></div>
-      </div>
-      <div class="ft-bottom"><span>© ${new Date().getFullYear()} ${esc(S.fullName)} · ${esc(S.affiliation)}</span>
+        <div class="ft-btns"><a class="ft-btn ft-pri" href="${url("positions/")}">Thesis topics</a>${social}</div></div>` : ""}
+      <div class="ft-bottom"><span>© ${new Date().getFullYear()} ${esc(S.fullName)} · <a href="${esc(S.departmentUrl || "#")}" target="_blank" rel="noopener">${esc(S.department)}</a> · ${esc(S.affiliation)}</span>
         <nav><a href="${ROOT || "./"}">Home</a>${S.nav.map((n) => `<a href="${url(n.href)}">${esc(n.label)}</a>`).join("")}${cta ? "" : S.social.map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`).join("")}</nav></div>
     </div></footer>`;
   }
@@ -377,7 +363,7 @@
   }
 
   /* ---------- home: selected publications (one row per paper, year | thumbnail | text) ---------- */
-  function hlRow(p) {
+  function hlRow(p, sameYear) {
     const href = p.url ? url(p.url) : p.links?.project ? url(p.links.project) : p.links?.pdf ? url(p.links.pdf) : null;
     const ext = href && /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
     const tag = topicsOf(p)[0] || "";
@@ -385,7 +371,7 @@
     const keys = Object.keys(LINK_LABELS).filter((k) => p.links?.[k]).concat(Object.keys(p.links || {}).filter((k) => !LINK_LABELS[k]));
     const links = keys.map((k) => `<a href="${url(p.links[k])}" target="_blank" rel="noopener">${esc(LINK_LABELS[k] || k)}</a>`).join("");
     const full = (p.venue || "").replace(/\s*\([^)]*\d{4}\)/, "").replace(/,\s*pp\..*$/, "");
-    return `<article class="hl-row">
+    return `<article class="hl-row ${sameYear ? "yr-cont" : "yr-first"}">
       <div class="hl-year">${p.year}</div>
       ${href ? `<a class="hl-thumb" href="${href}"${ext} tabindex="-1" aria-hidden="true">${img}${tagSeal(p)}</a>` : `<div class="hl-thumb">${img}${tagSeal(p)}</div>`}
       <div class="hl-text">
@@ -472,19 +458,53 @@
       ${serviceHtml()}`;
   }
 
-  /* ---------- gallery: photo-only section with lightbox ---------------------------------------- */
+  /* ---------- gallery: a row of photos moved with the arrows, lightbox on click ------------------ */
+  // depth map of a photo (tools/depth_maps.py), shown on hover; a missing map is simply dropped
+  const depthOf = (src) => url("assets/img/depth/" + src.split("?")[0].split("/").pop().replace(/\.[^.]+$/, "") + ".jpg");
   function renderGallery(el) {
     const photos = window.PHOTOS || [];
     if (!photos.length) { el.closest("section").hidden = true; return; }
-    const INITIAL = 12;
-    el.innerHTML = `<div class="gallery">${photos.map((src, i) => `<button type="button" class="g-item" data-i="${i}"${i >= INITIAL ? " hidden" : ""} aria-label="Open photo ${i + 1}"><img src="${url(src)}" alt="" loading="lazy"></button>`).join("")}</div>
-      ${photos.length > INITIAL ? `<button type="button" class="g-more">Show all ${photos.length} photos</button>` : ""}`;
+    el.innerHTML = `<div class="gallery" id="gallery-row">${photos.map((src, i) => `<button type="button" class="g-item" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${url(src)}" alt="" loading="lazy"><img class="dp" src="${depthOf(src)}" alt="" loading="lazy"></button>`).join("")}</div>`;
 
-    const more = $(".g-more", el);
-    more?.addEventListener("click", () => { el.querySelectorAll(".g-item[hidden]").forEach((b) => (b.hidden = false)); more.remove(); });
-
-    let box = null, cur = 0;
-    const show = (i) => { cur = (i + photos.length) % photos.length; $("img", box).src = url(photos[cur]); $(".lb-count", box).textContent = `${cur + 1} / ${photos.length}`; };
+    // lightbox, with four ways of looking at the photo: the photo itself, the faces found in it (YuNet, data/cv.js),
+    // its depth (Depth Anything V2, tools/depth_maps.py) and its edges (Sobel, computed here on a canvas)
+    let box = null, cur = 0, mode = "photo";
+    const faces = (p) => ((window.CV || {}).photoFaces || {})[p] || [];
+    function edges() {
+      const img = $(".lb-img", box), cv = $(".lb-edges", box);
+      if (!img.naturalWidth) return;
+      const s = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const src = ctx.getImageData(0, 0, w, h), d = src.data, g = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
+      const out = ctx.createImageData(w, h), o = out.data;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        const gx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
+        const gy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
+        const m = Math.min(1, Math.hypot(gx, gy) / 320);
+        o[i * 4] = 10 + 244 * m; o[i * 4 + 1] = 10 + 205 * m; o[i * 4 + 2] = 14 + 156 * m; o[i * 4 + 3] = 255;   // dark to peach
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+    const setMode = (m) => {
+      mode = m;
+      $(".lb-stage", box).dataset.mode = m;
+      box.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+      if (m === "edges") edges();
+    };
+    const show = (i) => {
+      cur = (i + photos.length) % photos.length;
+      const p = photos[cur], img = $(".lb-img", box);
+      img.onload = () => { if (mode === "edges") edges(); };
+      img.src = url(p);
+      $(".lb-depth", box).src = depthOf(p);
+      $(".lb-faces", box).innerHTML = faces(p).map(([x, y, w, h, sc]) => `<span class="lb-face" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${w > .04 ? `<b>face ${(+sc).toFixed(2)}</b>` : ""}</span>`).join("");
+      $(".lb-count", box).textContent = `${cur + 1} / ${photos.length}`;
+    };
     el.addEventListener("click", (e) => {
       const b = e.target.closest(".g-item");
       if (!b) return;
@@ -492,14 +512,22 @@
         box = document.createElement("dialog");
         box.className = "lightbox";
         box.innerHTML = `<button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
-          <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button><img alt="">
-          <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button><span class="lb-count"></span>`;
+          <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+          <div class="lb-stage" data-mode="photo"><img class="lb-img" alt=""><img class="lb-depth" alt=""><canvas class="lb-edges"></canvas><div class="lb-faces"></div></div>
+          <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+          <div class="lb-modes" role="group" aria-label="How to look at the photo">${[["photo", "Photo"], ["faces", "Faces"], ["depth", "Depth"], ["edges", "Edges"]].map(([k, t]) =>
+            `<button type="button" data-mode="${k}"${k === "photo" ? ' class="on"' : ""}>${t}</button>`).join("")}</div>
+          <span class="lb-count"></span>`;
         box.addEventListener("click", (ev) => {
-          if (ev.target.closest(".lb-prev")) show(cur - 1);
+          const m = ev.target.closest("[data-mode]");
+          if (m) setMode(m.dataset.mode);
+          else if (ev.target.closest(".lb-prev")) show(cur - 1);
           else if (ev.target.closest(".lb-next")) show(cur + 1);
-          else if (ev.target.tagName !== "IMG") box.close();
+          else if (!ev.target.closest(".lb-stage")) box.close();
         });
         box.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") show(cur - 1); if (ev.key === "ArrowRight") show(cur + 1); });
+        $(".lb-depth", box).addEventListener("error", () => box.querySelector('[data-mode="depth"]').disabled = true);
+        $(".lb-depth", box).addEventListener("load", () => box.querySelector('[data-mode="depth"]').disabled = false);
         document.body.appendChild(box);
       }
       show(+b.dataset.i);
@@ -509,7 +537,9 @@
 
   /* ---------- home ----------------------------------------------------------- */
   function renderHome() {
-    $("#hero-title").textContent = S.hero.title;
+    // the title as a stereo pair: left view warm, right view cool, they converge once on load (CSS .st)
+    const ht = esc(S.hero.title);
+    $("#hero-title").innerHTML = `<span class="st"><span class="st-c">${ht}</span><span class="st-l" aria-hidden="true">${ht}</span><span class="st-r" aria-hidden="true">${ht}</span></span>`;
     if (S.hero.subtitle) $("#hero-sub").textContent = S.hero.subtitle; else $("#hero-sub").remove();
     $("#tagline").textContent = S.tagline;
 
@@ -528,10 +558,10 @@
 
     const pubs = window.PUBLICATIONS;
     const featured = pubs.filter((p) => p.featured).sort((a, b) => a.featured - b.featured).slice(0, 10);   // order set by the `featured` number in data/publications.js; at most 10 on the home page
-    $("#home-pubs").innerHTML = featured.map(hlRow).join("");
+    $("#home-pubs").innerHTML = featured.map((p, i) => hlRow(p, i > 0 && featured[i - 1].year === p.year)).join("");
     const total = pubs.length + archiveObjects().length;
     const more = $("#home-pubs-more");
-    if (more) more.innerHTML = `Browse all <strong>${total}</strong> publications, with search and filters by topic →`;
+    if (more) more.innerHTML = `Browse all <strong>${total}</strong> publications, with search and filters by topic`;
     wirePubs($("#home-pubs"), pubs);
 
     renderHomeNews($("#home-news"));
@@ -554,7 +584,9 @@
     const n = Math.round((Date.now() - new Date(d + "T12:00:00")) / 864e5);
     return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 7 ? `${n} days ago` : n < 14 ? "last week" : n < 60 ? `${Math.round(n / 7)} weeks ago` : n < 365 ? `${Math.round(n / 30)} months ago` : `${Math.round(n / 365)} year${n >= 730 ? "s" : ""} ago`;
   }
-  // home: the latest news as a big card (with its `image`), the next four as a short timeline under a pulsing "Now"
+  // home: the latest news as a big card (with its `image`), the next four as a timeline under a pulsing "Now".
+  // The timeline is also an index: hovering an item shows it in the big card. Hovering the card reveals the depth
+  // map of its picture (tools/depth_maps.py).
   function renderHomeNews(el) {
     if (!el) return;
     const plain = (h) => (h || "").replace(/<[^>]+>/g, "").replace(/\{root\}/g, "");
@@ -563,14 +595,47 @@
     const first = all.find((n) => n.feature !== false), rest = all.filter((n) => n !== first).slice(0, 4);
     if (!first) { el.closest("section").hidden = true; return; }
     const kind = (n) => NEWS_DOT[n.kind] || NEWS_DOT.people;
-    const fresh = Date.now() - new Date(first.date + "T12:00:00") < 30 * 864e5;
-    const feat = `<a class="nf-feat" href="${url("news/")}" style="--k:${kind(first)[1]}">${first.image ? `<div class="nf-img${/imgs\/team\//.test(first.image) ? " person" : ""}"><img src="${url(first.image)}" alt="" loading="lazy"></div>` : ""}
-      <div class="nf-body"><div class="nf-meta"><span class="k">${kind(first)[0]}</span><time datetime="${first.date}">${fmtDate(first.date)}</time><span>· ${timeAgo(first.date)}</span>${fresh ? `<span class="nf-new">New</span>` : ""}</div>
-        <h3>${esc(first.title)}</h3><p>${esc(plain(first.text))}</p></div></a>`;
-    const line = `<ol class="tv"><li class="now"><span class="now-dot"></span><span class="now-lbl">Now</span></li>${rest.map((n) =>
-      `<li class="it"><a href="${url("news/")}" style="--k:${kind(n)[1]}"><div class="when"><time datetime="${n.date}">${fmtDate(n.date)}</time><span class="ago">${timeAgo(n.date)}</span></div>
+    // items without an `image` borrow a photo of the lab (always the same one for the same item)
+    const photoOf = (n) => { if (n.image) return n.image; const P = window.PHOTOS || []; let h = 0; for (const c of n.title) h = (h * 31 + c.charCodeAt(0)) >>> 0; return P.length ? P[h % P.length] : ""; };
+    const meta = (n) => `<span class="k">${kind(n)[0]}</span><time datetime="${n.date}">${fmtDate(n.date)}</time><span>· ${timeAgo(n.date)}</span>` +
+      (n === first && Date.now() - new Date(n.date + "T12:00:00") < 30 * 864e5 ? `<span class="nf-new">New</span>` : "");
+    const img = photoOf(first);
+    const feat = `<a class="nf-feat" href="${url("news/")}"><div class="nf-img${/imgs\/team\//.test(img) ? " person" : ""}">${img ? `<img src="${url(img)}" alt="" loading="lazy"><img class="dp" src="${depthOf(img)}" alt="" loading="lazy">` : ""}</div>
+      <span class="dp-tag">Depth Anything V2</span>
+      <div class="nf-body"><div class="nf-meta">${meta(first)}</div><h3>${esc(first.title)}</h3><p>${esc(plain(first.text))}</p></div></a>`;
+    // dots in one colour, stronger towards today
+    const shade = (i) => `color-mix(in srgb, #ea580c ${Math.round(25 + 75 * (rest.length > 1 ? 1 - i / (rest.length - 1) : 1))}%, #ffedd5)`;
+    const when = (d) => { const [dd, mm, yy] = fmtDate(d).split(" "); return `<time datetime="${d}"><span class="dd">${dd}</span><span class="mm">${mm}<small>${yy}</small></span></time>`; };
+    const line = `<ol class="tv"><li class="now"><span class="now-dot"></span><span class="now-lbl">Now</span></li>${rest.map((n, i) =>
+      `<li class="it"><a href="${url("news/")}" data-n="${i}" style="--dot:${shade(i)}"><div class="when">${when(n.date)}</div>
         <div><span class="k">${kind(n)[0]}</span><b>${esc(n.title)}</b><span class="tx">${esc(plain(n.text))}</span></div></a></li>`).join("")}</ol>`;
     el.innerHTML = `<div class="nf">${feat}${rest.length ? `<div>${line}</div>` : ""}</div>`;
+
+    // timeline as an index of the big card
+    const card = $(".nf-feat", el), list = $(".tv", el);
+    if (!card || !list || !img) return;
+    const pic = $(".nf-img img:not(.dp)", card), dp = $(".nf-img .dp", card), body = $(".nf-body", card);
+    let cur = first, timer = 0;
+    const show = (n) => {
+      if (cur === n) return;
+      cur = n;
+      card.classList.add("swap"); pic.classList.add("swap");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const done = () => { pic.classList.remove("swap"); card.classList.remove("swap"); };
+        const src = url(photoOf(n));
+        if (pic.getAttribute("src") !== src) { pic.onload = done; pic.src = src; dp.src = depthOf(photoOf(n)); }
+        body.innerHTML = `<div class="nf-meta">${meta(n)}</div><h3>${esc(n.title)}</h3><p>${esc(plain(n.text))}</p>`;
+        setTimeout(done, 400);
+      }, 180);
+    };
+    list.querySelectorAll("a[data-n]").forEach((a) => {
+      const on = () => { list.querySelectorAll("a.on").forEach((x) => x.classList.remove("on")); a.classList.add("on"); show(rest[+a.dataset.n]); };
+      a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+    });
+    const reset = () => { list.querySelectorAll("a.on").forEach((x) => x.classList.remove("on")); show(first); };
+    list.addEventListener("mouseleave", reset);
+    list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) reset(); });
   }
 
 
@@ -746,7 +811,7 @@
           <p>${esc(r.text)}</p>
           ${rel.length ? `<h6>Latest papers</h6><ul class="slide-papers">${rel.slice(0, 3).map((p) =>
             `<li>${esc(p.title)} <span>${esc(venueLabel(p))}</span></li>`).join("")}</ul>
-          <a class="slide-more" href="${url("publications/")}?topic=${q}">See all ${rel.length} publications →</a>${document.getElementById("explore") ? `<a class="slide-3d" href="#explore" data-gx="${esc(r.short || r.title)}">Explore in 3D ↓</a>` : ""}` : ""}
+          <a class="slide-more" href="${url("publications/")}?topic=${q}">See all ${rel.length} publications</a>${document.getElementById("explore") ? `<a class="slide-3d" href="#explore" data-gx="${esc(r.short || r.title)}">Explore in 3D ↓</a>` : ""}` : ""}
         </div>
       </article>`;
     }).join("");
@@ -850,7 +915,7 @@
     el.innerHTML = `<ol class="story">${window.STORY.map((x, i) => `<li class="step">
       <span class="step-n">${String(i + 1).padStart(2, "0")}</span>
       <h3>${esc(x.step)}</h3><p>${esc(x.text)}</p>
-      <div class="step-links">${(x.pillars || [x.pillar]).map((p) => `<a href="${topicHref(p)}">${esc(p)} →</a>`).join("")}</div></li>`).join("")}</ol>`;
+      <div class="step-links">${(x.pillars || [x.pillar]).map((p) => `<a href="${topicHref(p)}">${esc(p)}</a>`).join("")}</div></li>`).join("")}</ol>`;
   }
 
   // secondary dimensions as links to the filtered publication list
@@ -1095,6 +1160,8 @@
   document.addEventListener("error", (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
+    if (img.classList.contains("lb-depth")) return;
+    if (img.classList.contains("dp")) { img.closest(".nf-feat")?.querySelector(".dp-tag")?.remove(); img.remove(); return; }
     if (img.dataset.fig) {
       const k = +img.dataset.ext + 1;
       if (k < FIG_EXTS.length) { img.dataset.ext = k; img.src = img.dataset.fig + "." + FIG_EXTS[k]; return; }
@@ -1139,6 +1206,15 @@
     strip.innerHTML = `<div class="strip" style="--n:${list.length};--s:10s;animation-delay:-${(Math.random() * list.length * 10).toFixed(1)}s">${html}</div>`;
   }
 
+
+  // arrows next to a section title that move a horizontal row by about one screen
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-scroll]");
+    const row = b && document.querySelector(b.dataset.scroll);
+    if (!row) return;
+    const first = row.firstElementChild, step = first ? first.getBoundingClientRect().width + 10 : 300;
+    row.scrollBy({ left: +b.dataset.dir * Math.max(1, Math.floor(row.clientWidth * .8 / step)) * step, behavior: "smooth" });
+  });
 
   window.CVLAB = { archiveObjects, tierOf, topicsOf, venueLabel, url, figImg };   // for assets/js/galaxy.js
 
