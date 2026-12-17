@@ -8,6 +8,8 @@
    `text` may contain simple HTML; write internal links as {root}path/ so they work on every page.
    =========================================================================== */
 window.NEWS = [
+  { date: "2026-12-17", kind: "paper", title: "Three papers accepted at ICLR 2027", feature: false,
+    text: "Three papers from CVLab have been accepted at the <strong>International Conference on Learning Representations (ICLR 2027)</strong>. Details coming soon!" },
   { date: "2026-11-19", title: "Welcome Francesco and Hongbo!", feature: false,
     text: "<strong>Francesco Taccetti</strong> joins CVLab as a research fellow and <strong>Hongbo Li</strong> as a PhD student in the EIT4SEMM PhD programme. Welcome to the lab, we are happy to have you with us!" },
   { date: "2026-11-03", kind: "recognition", title: "Stanford–Elsevier Top 2% Scientists 2026", image: "assets/img/hero/disi.jpg",
