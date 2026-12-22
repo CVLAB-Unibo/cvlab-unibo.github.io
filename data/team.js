@@ -65,7 +65,7 @@ window.TEAM = [
       { name: "Giacomo Melacini",      role: "PhD Student", url: "https://chavelanda.github.io/" },
       { name: "Edoardo Merli",         role: "PhD Student", url: "https://www.linkedin.com/in/edoardo-merli" },
       { name: "Matteo Fusconi",        role: "PhD Student", url: "https://it.linkedin.com/in/matteo-fusconi-2b0907271" },
-      { name: "Francesco Ballerini",   role: "PhD Student", status: "Defense pending", url: "https://www.unibo.it/sitoweb/francesco.ballerini4/en" },
+      { name: "Francesco Ballerini",   role: "PhD Student", status: "Defense pending", url: "https://frallebini.github.io/" },
       { name: "Alessandra Stramiglio", role: "PhD Student", status: "Defense pending", url: "https://it.linkedin.com/in/alestrami" },
       { name: "Filippo Bartolucci",    role: "PhD Student", url: "https://github.com/filippobartolucci" },
       { name: "Stefano Mazzocchetti",  role: "PhD Student", status: "Defense pending", url: "https://www.unibo.it/sitoweb/stefano.mazzocchett5/cv" },
